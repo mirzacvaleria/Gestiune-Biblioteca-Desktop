@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca - prototip</title>
+<style>
+:root{
+  --cream:#f5ebe0; --cream2:#efe2d3; --paper:#fbf6ef; --brown:#8a5a2b; --brown-d:#6b4220;
+  --line:#e4d5c3; --ink:#3b2a1a; --muted:#9a8670; --ok:#5f8a4f; --warn:#c0713a;
+  --shelf:#e6d6bd; --shadow:0 10px 30px rgba(107,66,32,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#f1f4fb,#e8ecf6);font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);padding:24px}
+.app{width:min(1100px,100%);height:min(700px,92vh);background:#fff;border-radius:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:210px 1fr;overflow:hidden;position:relative;border:1px solid #e9e4ee}
+.side{padding:22px 16px;border-right:2px dashed var(--line);display:flex;flex-direction:column;background:#fff}
+.logo{font-weight:800;font-size:22px;color:var(--brown);text-align:center;letter-spacing:.5px;margin-bottom:26px}
+.logo small{display:block;font-size:20px;line-height:1}
+.nav button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:11px 14px;border-radius:12px;font:600 14px inherit;color:var(--brown-d);cursor:pointer;margin-bottom:6px;text-align:left}
+.nav button.on{background:var(--cream2)}
+.nav button:hover{background:var(--cream)}
+.cont{margin-top:auto;background:var(--cream);border-radius:14px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}
+.cont .mini{width:60px;height:84px;margin:8px auto 4px;border-radius:3px}
+.user{margin-top:10px;display:flex;align-items:center;gap:10px;background:var(--cream);padding:8px 10px;border-radius:12px;font-weight:600;font-size:13px}
+.av{width:28px;height:28px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font-size:12px}
+.main{background:var(--cream);margin:14px;border-radius:22px;padding:18px 22px;overflow:auto;position:relative}
+.top{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:6px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.tab{border:0;background:none;padding:7px 12px;border-radius:8px;font:600 12px inherit;color:var(--muted);cursor:pointer}
+.tab.on{background:var(--cream2);color:var(--brown-d)}
+.search{flex:1;border:0;background:#ece6df;border-radius:8px;padding:9px 12px;font:13px inherit;outline:none}
+.btn{border:0;background:var(--brown);color:#fff;padding:9px 14px;border-radius:10px;font:600 13px inherit;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--brown-d);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font:600 12px inherit;color:var(--brown-d);cursor:pointer}
+.chip.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+h3{font-size:14px;font-weight:600;margin:18px 4px 8px;display:flex;justify-content:space-between;color:var(--ink)}
+h3 a{font-size:11px;color:var(--brown-d);cursor:pointer}
+.shelf{display:flex;gap:16px;padding:0 12px 0;min-height:104px;align-items:flex-end;border-bottom:8px solid var(--shelf);border-radius:0 0 4px 4px;box-shadow:0 8px 8px -6px rgba(107,66,32,.25)}
+.book{width:62px;height:92px;border-radius:3px 5px 5px 3px;box-shadow:2px 3px 6px rgba(0,0,0,.28);cursor:pointer;position:relative;color:#fff;font-size:8px;font-weight:700;padding:6px 5px;line-height:1.15;overflow:hidden;transition:transform .15s;flex:none;display:flex;flex-direction:column;justify-content:space-between}
+.book:hover{transform:translateY(-6px)}
+.book i{font-style:normal;font-weight:400;opacity:.85;font-size:7px}
+.book.out::after{content:"Împrumutată";position:absolute;bottom:0;left:0;right:0;background:rgba(192,113,58,.92);text-align:center;font-size:7px;padding:2px 0}
+.empty{color:var(--muted);font-size:12px;padding:30px 4px}
+.overlay{position:absolute;inset:0;background:rgba(59,42,26,.38);display:none;place-items:center;z-index:10;backdrop-filter:blur(2px)}
+.overlay.show{display:grid}
+.modal{background:var(--paper);border-radius:18px;width:min(460px,92%);padding:22px 24px;box-shadow:var(--shadow);max-height:90%;overflow:auto}
+.modal h2{margin:0 0 4px;font-size:18px;color:var(--brown-d)}
+.modal p.sub{margin:0 0 14px;font-size:12px;color:var(--muted)}
+label{display:block;font:600 11px inherit;color:var(--brown-d);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+input,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font:13px inherit;outline:none}
+input:focus,select:focus{border-color:var(--brown)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.seg{display:flex;background:var(--cream2);border-radius:10px;padding:3px;margin-bottom:6px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font:600 13px inherit;color:var(--brown-d);cursor:pointer}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.info{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:12px;margin-top:10px;color:var(--muted)}
+.toast{position:absolute;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--brown-d);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;z-index:20;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.hint{position:fixed;bottom:8px;font-size:11px;color:#7a7f95}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--cream2);font-size:11px;text-transform:uppercase;color:var(--brown-d);letter-spacing:.4px}
+.badge{padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700}
+.badge.a{background:#e4efdc;color:var(--ok)} .badge.b{background:#f7e2d2;color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="logo"><small>📚</small>Biblioteca</div>
+    <nav class="nav">
+      <button class="on" data-v="catalog">🏠 Catalog</button>
+      <button data-v="loans">🔁 Împrumuturi</button>
+      <button id="navAdd">➕ Carte nouă</button>
+      <button id="navLoan">📖 Împrumut / Retur</button>
+    </nav>
+    <div class="cont">Ultima carte adăugată
+      <div class="mini book" id="lastMini" style="background:#3f6aa5"></div>
+      <span id="lastTitle">Clean Code</span>
+    </div>
+    <div class="user"><div class="av">BA</div>Bibliotecar<span style="margin-left:auto">›</span></div>
+  </aside>
+
+  <section class="main" id="mainView"></section>
+
+  <!-- ECRAN 2: carte noua -->
+  <div class="overlay" id="mAdd">
+    <div class="modal">
+      <h2>Înregistrare carte nouă</h2>
+      <p class="sub">Completați datele pentru a adăuga cartea în fondul bibliotecii.</p>
+      <label>Titlu</label><input id="fTitle" placeholder="ex. Moromeții">
+      <label>Autor</label><input id="fAuthor" placeholder="ex. Marin Preda">
+      <div class="row">
+        <div><label>ISBN</label><input id="fIsbn" placeholder="978-..."></div>
+        <div><label>An</label><input id="fYear" type="number" placeholder="2024"></div>
+      </div>
+      <div class="row">
+        <div><label>Gen</label>
+          <select id="fGenre"><option>Roman</option><option>Științifico-fantastic</option><option>Tehnic</option><option>Istorie</option><option>Poezie</option></select></div>
+        <div><label>Exemplare</label><input id="fCopies" type="number" min="1" value="1"></div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" data-close>Anulează</button>
+        <button class="btn" id="saveBook">Salvează cartea</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ECRAN 3: imprumut/retur -->
+  <div class="overlay" id="mLoan">
+    <div class="modal">
+      <h2>Împrumut / Retur</h2>
+      <p class="sub">Înregistrați ieșirea sau returnarea unei cărți.</p>
+      <div class="seg"><button class="on" data-mode="loan">Împrumut</button><button data-mode="return">Retur</button></div>
+      <label>Carte</label><select id="lBook"></select>
+      <div id="loanFields">
+        <label>Cititor</label><input id="lReader" placeholder="Nume și prenume">
+        <div class="row">
+          <div><label>Data împrumutului</label><input id="lFrom" type="date"></div>
+          <div><label>Termen retur</label><input id="lTo" type="date"></div>
+        </div>
+      </div>
+      <div class="info" id="loanInfo"></div>
+      <div class="actions">
+        <button class="btn ghost" data-close>Anulează</button>
+        <button class="btn" id="saveLoan">Confirmă</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<div class="hint">Prototip interactiv · Catalog → Carte nouă → Împrumut/Retur</div>
+
+<script>
+const colors=["#5b7fa6","#2b2b2b","#d9a441","#7a9a5f","#a8584a","#6c5a8f","#2f7f86","#c97b4a"];
+let books=[
+ {t:"Clean Code",a:"Robert Martin",g:"Tehnic",y:2008,c:"#3f6aa5",out:false,shelf:"cur"},
+ {t:"Strategic Writing for UX",a:"Torrey Podmajersky",g:"Tehnic",y:2019,c:"#e9e9e9",dark:1,out:false,shelf:"cur"},
+ {t:"Stăpânul Inelelor",a:"J.R.R. Tolkien",g:"Roman",y:1954,c:"#1d1d1d",out:true,shelf:"next"},
+ {t:"1984",a:"George Orwell",g:"Roman",y:1949,c:"#c8c8c8",dark:1,out:false,shelf:"next"},
+ {t:"Design of Everyday Things",a:"Don Norman",g:"Tehnic",y:2013,c:"#e8c43a",dark:1,out:false,shelf:"next"},
+ {t:"Moromeții",a:"Marin Preda",g:"Roman",y:1955,c:"#7a9a5f",out:false,shelf:"next"},
+ {t:"Steve Jobs",a:"W. Isaacson",g:"Istorie",y:2011,c:"#efefef",dark:1,out:false,shelf:"fin"},
+ {t:"One Year on a Bike",a:"A. Popescu",g:"Istorie",y:2018,c:"#2f7f86",out:true,shelf:"fin"},
+ {t:"Switzerland 101",a:"Colectiv",g:"Istorie",y:2020,c:"#4f86c6",out:false,shelf:"fin"},
+ {t:"Logo Design Love",a:"David Airey",g:"Tehnic",y:2014,c:"#111",out:false,shelf:"fin"},
+];
+let state={view:"catalog",q:"",genre:"Toate"};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const names={cur:"Disponibile recent",next:"În fond",fin:"Istoric / arhivă"};
+
+function bookEl(b,i){
+  return `<div class="book ${b.out?'out':''}" data-i="${i}" title="${b.t} — ${b.a}" style="background:${b.c};color:${b.dark?'#222':'#fff'}">${b.t}<i>${b.a}</i></div>`;
+}
+function renderCatalog(){
+  const genres=["Toate",...new Set(books.map(b=>b.g))];
+  let html=`<div class="top">
+    <button class="tab on">Rafturi</button><button class="tab" id="allBtn">Toate cărțile</button>
+    <input class="search" id="q" placeholder="Caută după titlu sau autor..." value="${state.q}">
+    <button class="btn" id="addBtn">+ Carte nouă</button>
+    <button class="btn ghost" id="loanBtn">Împrumut</button></div>
+    <div class="chips">${genres.map(g=>`<button class="chip ${g===state.genre?'on':''}" data-g="${g}">${g}</button>`).join("")}</div>`;
+  ["cur","next","fin"].forEach(s=>{
+    const list=books.map((b,i)=>({b,i})).filter(({b})=>b.shelf===s&&(state.genre==="Toate"||b.g===state.genre)&&(b.t+b.a).toLowerCase().includes(state.q.toLowerCase()));
+    html+=`<h3>${names[s]}<a>Raft complet →</a></h3><div class="shelf">${list.length?list.map(({b,i})=>bookEl(b,i)).join(""):'<div class="empty">Nicio carte găsită.</div>'}</div>`;
+  });
+  $("#mainView").innerHTML=html;
+  $("#q").oninput=e=>{state.q=e.target.value;renderCatalog();const q=$("#q");q.focus();q.setSelectionRange(q.value.length,q.value.length)};
+  $$(".chip").forEach(c=>c.onclick=()=>{state.genre=c.dataset.g;renderCatalog()});
+  $("#addBtn").onclick=openAdd; $("#loanBtn").onclick=()=>openLoan();
+  $$(".book").forEach(b=>b.onclick=()=>openLoan(+b.dataset.i));
+}
+function renderLoans(){
+  const rows=books.filter(b=>b.out).map(b=>`<tr><td>${b.t}</td><td>${b.a}</td><td>${b.reader||"Ion Popescu"}</td><td>${b.to||"—"}</td><td><span class="badge b">Împrumutată</span></td></tr>`).join("");
+  $("#mainView").innerHTML=`<div class="top"><strong style="padding:7px 12px">Împrumuturi active</strong><span style="flex:1"></span><button class="btn" id="loanBtn">+ Împrumut / Retur</button></div>
+  <table><tr><th>Carte</th><th>Autor</th><th>Cititor</th><th>Termen</th><th>Status</th></tr>${rows||'<tr><td colspan=5 class="empty">Nu există împrumuturi active.</td></tr>'}</table>`;
+  $("#loanBtn").onclick=()=>openLoan();
+}
+function render(){
+  $$(".nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===state.view));
+  state.view==="catalog"?renderCatalog():renderLoans();
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function closeAll(){$$(".overlay").forEach(o=>o.classList.remove("show"))}
+function openAdd(){closeAll();$("#mAdd").classList.add("show");$("#fTitle").focus()}
+
+let mode="loan";
+function fillLoanSelect(sel){
+  const opts=books.map((b,i)=>({b,i})).filter(({b})=>mode==="loan"?!b.out:b.out);
+  $("#lBook").innerHTML=opts.length?opts.map(({b,i})=>`<option value="${i}" ${i===sel?'selected':''}>${b.t} — ${b.a}</option>`).join(""):'<option value="">(nicio carte disponibilă)</option>';
+  $("#loanFields").style.display=mode==="loan"?"block":"none";
+  $("#loanInfo").textContent=mode==="loan"?"Cartea va fi marcată ca „Împrumutată” în catalog.":"Cartea va redeveni disponibilă în catalog.";
+}
+function openLoan(i){
+  closeAll();
+  mode=(i!==undefined&&books[i].out)?"return":"loan";
+  $$(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
+  const d=new Date(),p=n=>new Date(d.getTime()+n*864e5).toISOString().slice(0,10);
+  $("#lFrom").value=p(0);$("#lTo").value=p(14);
+  fillLoanSelect(i);$("#mLoan").classList.add("show");
+}
+$$(".seg button").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$(".seg button").forEach(x=>x.classList.toggle("on",x===b));fillLoanSelect()});
+$$("[data-close]").forEach(b=>b.onclick=closeAll);
+$$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeAll()}));
+$("#saveBook").onclick=()=>{
+  const t=$("#fTitle").value.trim(),a=$("#fAuthor").value.trim();
+  if(!t||!a){toast("Completați titlul și autorul");return}
+  const c=colors[books.length%colors.length];
+  books.unshift({t,a,g:$("#fGenre").value,y:+$("#fYear").value||2024,c,out:false,shelf:"cur"});
+  $("#lastMini").style.background=c;$("#lastTitle").textContent=t;
+  ["fTitle","fAuthor","fIsbn","fYear"].forEach(id=>$("#"+id).value="");
+  closeAll();state.view="catalog";render();toast("Cartea „"+t+"” a fost adăugată");
+};
+$("#saveLoan").onclick=()=>{
+  const i=$("#lBook").value;if(i===""){toast("Nu există carte selectată");return}
+  const b=books[+i];
+  if(mode==="loan"){
+    const r=$("#lReader").value.trim();if(!r){toast("Introduceți numele cititorului");return}
+    b.out=true;b.reader=r;b.to=$("#lTo").value;toast("Împrumut înregistrat: "+b.t);
+  }else{b.out=false;delete b.reader;toast("Retur înregistrat: "+b.t)}
+  $("#lReader").value="";closeAll();render();
+};
+$$(".nav button[data-v]").forEach(b=>b.onclick=()=>{state.view=b.dataset.v;render()});
+$("#navAdd").onclick=openAdd;$("#navLoan").onclick=()=>openLoan();
+render();
+</script>
+</body>
+</html>

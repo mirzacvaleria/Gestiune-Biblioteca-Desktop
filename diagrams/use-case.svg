@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="640" fill="#fbf6ef"/>
+  <text x="450" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#6b4220">Diagrama UML - Cazuri de utilizare (Use Case)</text>
+  <text x="450" y="58" text-anchor="middle" font-size="13" fill="#9a8670">Aplicația desktop „Gestionarea unei biblioteci”</text>
+
+  <!-- system boundary -->
+  <rect x="250" y="80" width="400" height="530" rx="14" fill="#fff" stroke="#8a5a2b" stroke-width="2"/>
+  <text x="450" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5a2b">Sistem: Gestiune Bibliotecă</text>
+
+  <!-- use cases -->
+  <g fill="#f5ebe0" stroke="#8a5a2b" stroke-width="1.5" font-size="13" text-anchor="middle" fill-opacity="1">
+    <ellipse cx="450" cy="150" rx="105" ry="24"/>
+    <ellipse cx="450" cy="212" rx="105" ry="24"/>
+    <ellipse cx="450" cy="274" rx="105" ry="24"/>
+    <ellipse cx="450" cy="336" rx="105" ry="24"/>
+    <ellipse cx="450" cy="398" rx="105" ry="24"/>
+    <ellipse cx="450" cy="460" rx="105" ry="24"/>
+    <ellipse cx="450" cy="522" rx="105" ry="24"/>
+    <ellipse cx="450" cy="580" rx="105" ry="20"/>
+  </g>
+  <g font-size="13" fill="#3b2a1a" text-anchor="middle">
+    <text x="450" y="155">Autentificare</text>
+    <text x="450" y="217">Vizualizare catalog</text>
+    <text x="450" y="279">Căutare / filtrare cărți</text>
+    <text x="450" y="341">Înregistrare carte nouă</text>
+    <text x="450" y="403">Înregistrare împrumut</text>
+    <text x="450" y="465">Înregistrare retur</text>
+    <text x="450" y="527">Verificare disponibilitate</text>
+    <text x="450" y="585">Gestionare cititori</text>
+  </g>
+
+  <!-- actors -->
+  <g stroke="#3b2a1a" stroke-width="2" fill="none">
+    <circle cx="110" cy="300" r="16" fill="#fff"/>
+    <line x1="110" y1="316" x2="110" y2="370"/><line x1="80" y1="334" x2="140" y2="334"/>
+    <line x1="110" y1="370" x2="88" y2="410"/><line x1="110" y1="370" x2="132" y2="410"/>
+    <circle cx="790" cy="300" r="16" fill="#fff"/>
+    <line x1="790" y1="316" x2="790" y2="370"/><line x1="760" y1="334" x2="820" y2="334"/>
+    <line x1="790" y1="370" x2="768" y2="410"/><line x1="790" y1="370" x2="812" y2="410"/>
+  </g>
+  <text x="110" y="436" text-anchor="middle" font-size="14" font-weight="700" fill="#3b2a1a">Bibliotecar</text>
+  <text x="790" y="436" text-anchor="middle" font-size="14" font-weight="700" fill="#3b2a1a">Administrator</text>
+
+  <!-- librarian links -->
+  <g stroke="#8a5a2b" stroke-width="1.3" fill="none">
+    <line x1="140" y1="320" x2="346" y2="152"/>
+    <line x1="140" y1="325" x2="346" y2="212"/>
+    <line x1="140" y1="330" x2="346" y2="274"/>
+    <line x1="140" y1="338" x2="346" y2="336"/>
+    <line x1="140" y1="345" x2="346" y2="398"/>
+    <line x1="140" y1="352" x2="346" y2="460"/>
+    <line x1="140" y1="360" x2="346" y2="578"/>
+  </g>
+  <!-- admin links -->
+  <g stroke="#8a5a2b" stroke-width="1.3" fill="none">
+    <line x1="760" y1="320" x2="554" y2="152"/>
+    <line x1="760" y1="345" x2="554" y2="336"/>
+    <line x1="760" y1="360" x2="554" y2="578"/>
+  </g>
+
+  <!-- include / extend -->
+  <g stroke="#6b4220" stroke-width="1.2" stroke-dasharray="6 4" fill="none" marker-end="url(#a)">
+    <path d="M 555 274 Q 610 244 555 214"/>
+    <path d="M 540 416 Q 640 470 548 508"/>
+    <path d="M 548 478 Q 600 495 552 512"/>
+  </g>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b4220"/></marker></defs>
+  <g font-size="11" fill="#6b4220" font-style="italic">
+    <text x="600" y="246">«extend»</text>
+    <text x="600" y="452">«include»</text>
+    <text x="590" y="508">«include»</text>
+  </g>
+  <text x="450" y="628" text-anchor="middle" font-size="11" fill="#9a8670">Împrumutul și returul includ verificarea disponibilității cărții</text>
+</svg>

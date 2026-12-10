@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="560" fill="#fbf6ef"/>
+  <text x="450" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#6b4220">Arhitectura modulară pe 3 straturi</text>
+  <defs><marker id="m" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6b4220"/></marker></defs>
+
+  <!-- Layer 1 -->
+  <rect x="60" y="70" width="780" height="130" rx="14" fill="#fff" stroke="#8a5a2b" stroke-width="2"/>
+  <text x="80" y="96" font-size="15" font-weight="700" fill="#8a5a2b">1. Stratul de prezentare (GUI)</text>
+  <g fill="#f5ebe0" stroke="#8a5a2b" stroke-width="1.3">
+    <rect x="90" y="116" width="220" height="62" rx="10"/>
+    <rect x="340" y="116" width="220" height="62" rx="10"/>
+    <rect x="590" y="116" width="220" height="62" rx="10"/>
+  </g>
+  <g font-size="13" fill="#3b2a1a" text-anchor="middle">
+    <text x="200" y="143">CatalogView</text><text x="200" y="162" font-size="11" fill="#9a8670">căutare, filtrare, rafturi</text>
+    <text x="450" y="143">AddBookDialog</text><text x="450" y="162" font-size="11" fill="#9a8670">înregistrare carte nouă</text>
+    <text x="700" y="143">LoanDialog</text><text x="700" y="162" font-size="11" fill="#9a8670">împrumut / retur</text>
+  </g>
+
+  <!-- Layer 2 -->
+  <rect x="60" y="250" width="780" height="130" rx="14" fill="#fff" stroke="#8a5a2b" stroke-width="2"/>
+  <text x="80" y="276" font-size="15" font-weight="700" fill="#8a5a2b">2. Stratul logicii aplicației (Business Logic)</text>
+  <g fill="#f5ebe0" stroke="#8a5a2b" stroke-width="1.3">
+    <rect x="90" y="296" width="220" height="62" rx="10"/>
+    <rect x="340" y="296" width="220" height="62" rx="10"/>
+    <rect x="590" y="296" width="220" height="62" rx="10"/>
+  </g>
+  <g font-size="13" fill="#3b2a1a" text-anchor="middle">
+    <text x="200" y="323">BookService</text><text x="200" y="342" font-size="11" fill="#9a8670">CRUD cărți, validări</text>
+    <text x="450" y="323">LoanService</text><text x="450" y="342" font-size="11" fill="#9a8670">împrumut, retur, termene</text>
+    <text x="700" y="323">ReaderService</text><text x="700" y="342" font-size="11" fill="#9a8670">gestionare cititori</text>
+  </g>
+
+  <!-- Layer 3 -->
+  <rect x="60" y="430" width="780" height="110" rx="14" fill="#fff" stroke="#8a5a2b" stroke-width="2"/>
+  <text x="80" y="456" font-size="15" font-weight="700" fill="#8a5a2b">3. Stratul de date (Data Access)</text>
+  <g fill="#f5ebe0" stroke="#8a5a2b" stroke-width="1.3">
+    <rect x="90" y="472" width="220" height="52" rx="10"/>
+    <rect x="340" y="472" width="220" height="52" rx="10"/>
+    <rect x="590" y="472" width="220" height="52" rx="10"/>
+  </g>
+  <g font-size="13" fill="#3b2a1a" text-anchor="middle">
+    <text x="200" y="503">BookRepository</text>
+    <text x="450" y="503">LoanRepository</text>
+    <text x="700" y="503">SQLite / baza de date</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#6b4220" stroke-width="1.8" fill="none" marker-end="url(#m)">
+    <line x1="200" y1="178" x2="200" y2="294"/>
+    <line x1="450" y1="178" x2="450" y2="294"/>
+    <line x1="700" y1="178" x2="700" y2="294"/>
+    <line x1="200" y1="358" x2="200" y2="470"/>
+    <line x1="450" y1="358" x2="450" y2="470"/>
+    <line x1="310" y1="498" x2="338" y2="498" stroke-width="1"/>
+    <line x1="560" y1="498" x2="588" y2="498"/>
+  </g>
+</svg>
