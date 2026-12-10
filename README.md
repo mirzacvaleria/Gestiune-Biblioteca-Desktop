@@ -14,8 +14,6 @@ Gestiune-Biblioteca-Desktop/
 
 ## Prototipul interfeței
 
-Prototip Figma: **[ADAUGĂ LINKUL FIGMA AICI]**
-
 Ecrane (legate interactiv în modul *Prototype*):
 
 1. **Catalogul principal** - rafturi cu cărți, căutare și filtrare după gen.
